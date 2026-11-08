@@ -9,7 +9,8 @@ import { siteConfig, whatsappUrl } from "@/data/site";
 import { slugify } from "@/lib/menu";
 import { buildWhatsAppReservationUrl } from "@/lib/utils";
 
-export function ReservationsSection() {
+export function ReservationsSection({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? "h1" : "h2";
   const [form, setForm] = useState({ name: "", date: "", time: "", people: "", note: "" });
   const [decoration, setDecoration] = useState<DecorationRequest>({ enabled: false, occasion: "", notes: "" });
 
@@ -23,20 +24,20 @@ export function ReservationsSection() {
   }
 
   return (
-    <section id="reserve" className="relative overflow-hidden bg-[#070504] py-20 md:py-28">
+    <section id="reserve" className="relative overflow-hidden bg-[#070504] py-8 md:py-16">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(230,189,115,0.16),transparent_42%)]" />
       <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.045] shadow-[0_30px_100px_rgba(0,0,0,0.35)] backdrop-blur-xl">
           <div className="grid lg:grid-cols-[0.92fr_1.08fr]">
             <div className="bg-[linear-gradient(135deg,rgba(230,189,115,0.12),rgba(255,255,255,0.03))] p-6 md:p-10">
-              <p className="text-xs uppercase tracking-[0.25em] text-[#e6bd73]">Reserva premium</p>
-              <h2 className="mt-5 font-serif text-4xl leading-none text-white md:text-6xl">
-                Cierra la noche con una mesa lista.
-              </h2>
+              <p className="text-xs uppercase tracking-[0.25em] text-[#e6bd73]">Planea tu visita</p>
+              <Heading className="mt-5 font-serif text-4xl leading-tight text-white md:text-6xl">
+                Una mesa para tu próximo plan.
+              </Heading>
               <p className="mt-6 max-w-xl text-base leading-8 text-white/62">
-                Envia tu solicitud por WhatsApp con fecha, hora y numero de personas. Rapido, claro y directo al equipo.
+                Envía tu solicitud por WhatsApp con fecha, hora y número de personas. Nuestro equipo te confirmará la disponibilidad; enviar la solicitud no confirma la reserva.
               </p>
-              <div className="mt-9 grid gap-3">
+              <div className="mt-9 hidden gap-3 lg:grid">
                 {[
                   [MapPin, siteConfig.address],
                   [Clock3, siteConfig.hours],
@@ -48,7 +49,7 @@ export function ReservationsSection() {
                   </div>
                 ))}
               </div>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-5 flex flex-wrap gap-3">
                 <PremiumButton href={siteConfig.mapsUrl} target="_blank" variant="ghost">Ver mapa</PremiumButton>
                 <PremiumButton href={siteConfig.instagram} target="_blank" variant="ghost">Instagram</PremiumButton>
               </div>
@@ -60,6 +61,7 @@ export function ReservationsSection() {
                   Nombre
                   <input
                     value={form.name}
+                    required
                     onChange={(event) => setForm((prev) => ({ ...prev, name: event.target.value }))}
                     className="min-h-12 rounded-2xl border border-white/10 bg-white/[0.055] px-4 text-white outline-none transition focus:border-[#e6bd73]/70"
                     autoComplete="name"
@@ -71,6 +73,7 @@ export function ReservationsSection() {
                     <CalendarDays className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/36" />
                     <input
                       value={form.date}
+                      required
                       onChange={(event) => setForm((prev) => ({ ...prev, date: event.target.value }))}
                       type="date"
                       className="min-h-12 w-full rounded-2xl border border-white/10 bg-white/[0.055] px-4 text-white outline-none transition focus:border-[#e6bd73]/70"
@@ -81,6 +84,7 @@ export function ReservationsSection() {
                   Hora
                   <select
                     value={form.time}
+                    required
                     onChange={(event) => setForm((prev) => ({ ...prev, time: event.target.value }))}
                     className="min-h-12 rounded-2xl border border-white/10 bg-[#15100c] px-4 text-white outline-none transition focus:border-[#e6bd73]/70"
                   >
@@ -97,6 +101,7 @@ export function ReservationsSection() {
                   Personas
                   <input
                     value={form.people}
+                    required
                     onChange={(event) => setForm((prev) => ({ ...prev, people: event.target.value }))}
                     type="number"
                     min="1"
@@ -105,11 +110,11 @@ export function ReservationsSection() {
                 </label>
               </div>
               <label className="mt-4 grid gap-2 text-sm text-white/68">
-                Ocasion o nota
+                Ocasión o nota (opcional)
                 <textarea
                   value={form.note}
                   onChange={(event) => setForm((prev) => ({ ...prev, note: event.target.value }))}
-                  rows={5}
+                  rows={3}
                   className="resize-none rounded-2xl border border-white/10 bg-white/[0.055] px-4 py-3 text-white outline-none transition focus:border-[#e6bd73]/70"
                 />
               </label>
@@ -120,8 +125,9 @@ export function ReservationsSection() {
               >
                 <span className="pointer-events-none absolute inset-x-5 top-px h-px bg-gradient-to-r from-transparent via-white/55 to-transparent opacity-70" />
                 <span className="pointer-events-none absolute inset-0 -translate-x-full bg-[linear-gradient(110deg,transparent_25%,rgba(255,255,255,0.36)_45%,transparent_62%)] opacity-0 transition duration-700 group-hover:translate-x-full group-hover:opacity-60" />
-                <span className="relative">Reservar ahora por WhatsApp</span>
+                <span className="relative">Solicitar reserva por WhatsApp</span>
               </button>
+              <p className="mt-5 text-sm leading-7 text-white/75 lg:hidden">{siteConfig.address}<br />{siteConfig.hours}<br /><a className="inline-flex min-h-11 items-center underline underline-offset-4" href={`tel:+${siteConfig.whatsappNumber}`}>{siteConfig.phone}</a></p>
             </form>
           </div>
         </div>

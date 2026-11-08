@@ -9,7 +9,7 @@ export function Hero() {
     <section id="top" className="relative min-h-[100svh] overflow-hidden bg-[#050403]">
       <Image
         src="/images/hero/hero-main.jpg"
-        alt="Mesa premium de Mangia Grill & Cream"
+        alt="Entrada de Mangia Grill & Cream, rodeada de vegetación"
         fill
         priority
         placeholder="blur"
@@ -36,13 +36,13 @@ export function Hero() {
           </Reveal>
           <Reveal delay={0.16}>
             <p className="mt-7 max-w-2xl text-pretty text-lg leading-8 text-white/72 md:text-2xl md:leading-10">
-              Un gastrobar premium donde el fuego, la cocteleria y la heladeria artesanal se sienten como una noche cinematografica.
+              Restaurante, restobar y heladería en Aguachica. Hamburguesas, parrilla, cocteles y algo dulce para compartir en un espacio con vegetación y zona a cielo abierto.
             </p>
           </Reveal>
           <Reveal delay={0.24}>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <PremiumButton href="#reserve">Reservar mesa</PremiumButton>
-              <PremiumButton href="#menu" variant="ghost">Explorar menú</PremiumButton>
+              <PremiumButton href="/menu">Ver el menú</PremiumButton>
+              <PremiumButton href="#reserve" variant="ghost">Solicitar reserva</PremiumButton>
               <PremiumButton href="#experiencias" variant="ghost">Experiencias</PremiumButton>
             </div>
           </Reveal>
@@ -53,7 +53,7 @@ export function Hero() {
         href="#experience"
         className="absolute bottom-6 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-3 rounded-full border border-white/12 bg-white/[0.06] px-4 py-3 text-[0.68rem] uppercase tracking-[0.24em] text-white/70 backdrop-blur-xl md:flex"
       >
-        Scroll
+        Conoce el lugar
         <ChevronDown className="h-4 w-4" aria-hidden="true" />
       </a>
     </section>

@@ -7,11 +7,11 @@ export function Footer() {
         <div className="md:col-span-2 lg:col-span-1">
           <p className="font-serif text-3xl uppercase tracking-[0.25em] text-white">Mangia</p>
           <p className="mt-5 max-w-sm text-sm leading-7 text-white/56">
-            Grill, cocktails y heladeria premium en una atmosfera oscura, social y cinematografica.
+            Restaurante, restobar y heladería en Aguachica. Parrilla, helados y buenos momentos para compartir.
           </p>
         </div>
         <div>
-          <p className="text-xs uppercase tracking-[0.25em] text-[#e6bd73]">Ubicacion</p>
+          <p className="text-xs uppercase tracking-[0.25em] text-[#e6bd73]">Ubicación</p>
           <div className="mt-5 space-y-3 text-sm text-white/62">
             <p>{siteConfig.address}</p>
             <p>{siteConfig.city}, {siteConfig.region}</p>
@@ -20,9 +20,7 @@ export function Footer() {
         <div>
           <p className="text-xs uppercase tracking-[0.25em] text-[#e6bd73]">Horario</p>
           <div className="mt-5 space-y-3 text-sm text-white/62">
-            <p>Jueves a martes</p>
-            <p>5:00 PM - 10:30 PM</p>
-            <p className="text-white/36">Miercoles cerrado</p>
+            <p>{siteConfig.hours}</p>
           </div>
         </div>
         <div>
@@ -40,9 +38,9 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="mx-auto mt-12 flex max-w-[1440px] flex-col gap-3 border-t border-white/10 px-4 pt-7 text-xs text-white/36 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+      <div className="mx-auto mt-12 flex max-w-[1440px] flex-col gap-3 border-t border-white/10 px-4 pt-7 text-xs text-white/65 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
         <p>© 2026 {siteConfig.name}. Todos los derechos reservados.</p>
-        <p className="uppercase tracking-[0.22em]">Premium gastrobar experience</p>
+        <p className="uppercase tracking-[0.22em]">Restobar · Heladería · Aguachica</p>
       </div>
     </footer>
   );

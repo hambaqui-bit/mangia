@@ -10,10 +10,9 @@ import { Hero } from "@/components/sections/hero";
 import { IceCreamExperience } from "@/components/sections/ice-cream";
 import { ReservationsSection } from "@/components/sections/reservations";
 import { Storytelling } from "@/components/sections/storytelling";
-import { TestimonialsSection } from "@/components/sections/testimonials";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Conoce Mangia", alternates: { canonical: "/conoce-mangia" } };
+export const metadata: Metadata = { title: "Conoce Mangia", description: "Conoce la comida, la heladería y los espacios de Mangia Grill & Cream en Aguachica: vegetación, zona a cielo abierto y momentos para compartir.", alternates: { canonical: "/conoce-mangia" } };
 
 export default function HomePage() {
   return (
@@ -29,7 +28,6 @@ export default function HomePage() {
         <IceCreamExperience />
         <GallerySection />
         <ReservationsSection />
-        <TestimonialsSection />
         <FinalCta />
       </main>
       <Footer />

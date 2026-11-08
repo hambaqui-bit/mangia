@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Mangia Grill & Cream | Premium Gastrobar en Aguachica",
+    default: "Mangia Grill & Cream | Restaurante, restobar y heladería en Aguachica",
     template: "%s | Mangia Grill & Cream",
   },
   description: siteConfig.description,
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     locale: "es_CO",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: "Mangia Grill & Cream | Premium Gastrobar en Aguachica",
+    title: "Mangia Grill & Cream | Restaurante, restobar y heladería en Aguachica",
     description: siteConfig.description,
     images: [
       {

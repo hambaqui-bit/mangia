@@ -71,13 +71,14 @@ function Product({ item, showCategory = true, quantity, onQuantity, delivery = f
   );
 }
 
-export function MenuExperience({ purpose = "browse" }: { purpose?: "browse" | "group" | "delivery" }) {
+export function MenuExperience({ purpose = "browse", standalone = false }: { purpose?: "browse" | "group" | "delivery"; standalone?: boolean }) {
+  const Heading = standalone ? "h1" : "h2";
   const [selectedPurpose, setSelectedPurpose] = useState(purpose);
   const delivery = selectedPurpose === "delivery";
   const ordering = selectedPurpose !== "browse";
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState<MenuGroup>("all");
-  const [category, setCategory] = useState("featured");
+  const [category, setCategory] = useState("all");
   const [order, setOrder] = useState<MenuOrder>("menu");
   const [selection, setSelection] = useState<Record<string, { quantity: number; note: string }>>({});
   const lines = catalog.flatMap((item) => {
@@ -117,7 +118,7 @@ export function MenuExperience({ purpose = "browse" }: { purpose?: "browse" | "g
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="mb-2 text-sm font-medium text-[#96c5b2]">{delivery ? "Domicilios Mangia" : "Menú y pedidos"}</p>
-            <h2 id="menu-title" className="font-serif text-4xl leading-tight text-white md:text-5xl">{delivery ? "Pide a domicilio" : selectedPurpose === "group" ? "Arma el pedido de tu grupo" : "¿Qué se te antoja hoy?"}</h2>
+            <Heading id="menu-title" className="font-serif text-4xl leading-tight text-white md:text-5xl">{delivery ? "Pide a domicilio" : selectedPurpose === "group" ? "Arma el pedido de tu grupo" : "¿Qué se te antoja hoy?"}</Heading>
             {delivery && <p className="mt-3 max-w-lg text-sm leading-6 text-white/70">Domiciliario propio · Efectivo o transferencia<br />Cobertura y valor de envío por confirmar por WhatsApp.</p>}
           </div>
           <div className="flex flex-col gap-3">

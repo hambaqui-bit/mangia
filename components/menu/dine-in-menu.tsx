@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, ChevronDown, ChevronRight, Image as ImageIcon, Search, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { menuCategories } from "@/data/menu";
-import { createCatalog, filterCatalog, type CatalogItem } from "@/lib/menu-catalog";
+import { createCatalog, filterCatalog, type CatalogItem, type MenuGroup } from "@/lib/menu-catalog";
+import { whatsappUrl } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 // Brownies follow malteadas in the original carta; keep that position when grouping desserts.
@@ -22,6 +24,7 @@ const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visi
 
 export function DineInMenu() {
   const [query, setQuery] = useState("");
+  const [group, setGroup] = useState<MenuGroup>("all");
   const [activeCategory, setActiveCategory] = useState(categories[0]?.[0]);
   const [product, setProduct] = useState<CatalogItem | null>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
@@ -29,7 +32,7 @@ export function DineInMenu() {
   const navRef = useRef<HTMLElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const results = useMemo(() => filterCatalog(catalog, { query, group: "all", category: "all", order: "menu" }), [query]);
+  const results = useMemo(() => filterCatalog(catalog, { query, group, category: "all", order: "menu" }), [query, group]);
   const sections = useMemo(() => categories.flatMap(([id, title]) => {
     const items = results.filter((item) => item.categoryId === id);
     return items.length ? [{ id, title, items }] : [];
@@ -88,6 +91,7 @@ export function DineInMenu() {
 
   function clearSearch() {
     setQuery("");
+    setGroup("all");
     searchRef.current?.focus();
   }
 
@@ -98,6 +102,12 @@ export function DineInMenu() {
         <p className="text-right text-xs leading-5 text-white/65">Precios en<br className="sm:hidden" /> pesos colombianos</p>
       </div>
 
+      <nav aria-label="Pedidos y contacto" className="mx-auto flex max-w-[1200px] flex-wrap gap-x-5 gap-y-1 px-4 pb-4 text-sm sm:px-6 lg:px-8">
+        <Link href="/domicilios" className={cn("inline-flex min-h-11 items-center gap-2 font-semibold text-[#b7dacb]", focus)}>Pedir a domicilio <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+        <Link href="/grupos" className={cn("inline-flex min-h-11 items-center text-white/85", focus)}>Pedido para grupos</Link>
+        <a href={whatsappUrl} target="_blank" rel="noreferrer" className={cn("inline-flex min-h-11 items-center text-[#b7dacb]", focus)}>Consultar por WhatsApp</a>
+      </nav>
+
       <div ref={toolbarRef} className="sticky top-[68px] z-30 border-y border-white/15 bg-[#101312]">
         <div className="mx-auto max-w-[1200px] px-4 pt-3 sm:px-6 lg:px-8">
           <div className="relative">
@@ -105,6 +115,9 @@ export function DineInMenu() {
             <label htmlFor="carta-search" className="sr-only">Buscar en toda la carta</label>
             <input ref={searchRef} id="carta-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar en la carta" className={cn("h-11 w-full rounded-lg border border-white/20 bg-[#181a19] pl-11 pr-12 text-base text-white placeholder:text-white/60 [&::-webkit-search-cancel-button]:appearance-none", focus)} />
             {query && <button type="button" onClick={clearSearch} title="Limpiar búsqueda" aria-label="Limpiar búsqueda" className={cn("absolute right-0 top-0 flex h-11 w-11 items-center justify-center rounded-lg text-white/80", focus)}><X className="h-5 w-5" aria-hidden="true" /></button>}
+          </div>
+          <div role="group" aria-label="Tipo de producto" className="mt-2 grid grid-cols-4 gap-1 rounded-lg bg-[#202622] p-1">
+            {([{ id: "all", label: "Todo" }, { id: "food", label: "Comida" }, { id: "drinks", label: "Bebidas" }, { id: "cream", label: "Heladería" }] as const).map(({ id, label }) => <button key={id} type="button" aria-pressed={group === id} onClick={() => { setGroup(id); setQuery(""); resultsRef.current?.scrollIntoView({ block: "start", behavior: "instant" }); }} className={cn("min-h-11 rounded-md px-1 text-xs font-medium sm:text-sm", focus, group === id ? "bg-[#b7dacb] text-[#102b20]" : "text-white/85")}>{label}</button>)}
           </div>
           <nav ref={navRef} aria-label="Categorías de la carta" className="carta-categories relative mt-1 flex gap-5 overflow-x-auto">
             {sections.map(({ id, title }) => (
@@ -114,7 +127,7 @@ export function DineInMenu() {
         </div>
       </div>
 
-      <div ref={resultsRef} className="mx-auto max-w-[1200px] scroll-mt-[180px] px-4 sm:px-6 lg:px-8">
+      <div ref={resultsRef} className="mx-auto max-w-[1200px] scroll-mt-[240px] px-4 sm:px-6 lg:px-8">
         <p role="status" aria-live="polite" aria-atomic="true" className={query.trim() ? "mt-5 text-sm text-white/70" : "sr-only"}>{results.length} {results.length === 1 ? "producto" : "productos"}{query.trim() ? ` para “${query.trim()}”` : " en la carta"}</p>
         {sections.map(({ id, title, items }, sectionIndex) => (
           <section key={id} id={`carta-${id}`} aria-labelledby={`titulo-${id}`} className="carta-section pt-6">
@@ -189,6 +202,8 @@ export function DineInMenu() {
             <h2 id="carta-product-name" className="pr-1 font-serif text-3xl leading-tight">{product.name}</h2>
             {product.price && <p className="mt-3 text-xl font-semibold tabular-nums text-[#f0d49a]">{product.price}</p>}
             {product.description && <p className="mt-4 text-base leading-7 text-white/80">{product.description}</p>}
+            <a href={`${whatsappUrl}?text=${encodeURIComponent(`Hola, Mangia. Quisiera consultar la disponibilidad de ${product.name} (${product.categoryTitle}).`)}`} target="_blank" rel="noreferrer" className={cn("mt-6 inline-flex min-h-12 items-center rounded-lg bg-[#b7dacb] px-4 text-sm font-semibold text-[#102b20]", focus)}>Consultar este producto por WhatsApp</a>
+            <p className="mt-3 text-xs leading-5 text-white/70">Abrirás WhatsApp con una consulta preparada. Nuestro equipo confirmará la disponibilidad.</p>
           </div>
         </div>}
       </dialog>

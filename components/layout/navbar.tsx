@@ -76,7 +76,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
-            aria-label={open ? "Cerrar menu" : "Abrir menu"}
+            aria-label={open ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={open}
             className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/14 bg-[linear-gradient(135deg,rgba(255,255,255,0.105),rgba(255,255,255,0.035))] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_14px_35px_rgba(0,0,0,0.24)] backdrop-blur-2xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#e6bd73]/35 hover:bg-white/[0.105] active:translate-y-[1px] lg:hidden"
           >
@@ -114,7 +114,7 @@ export function Navbar() {
               className="relative mt-2 flex min-h-12 items-center justify-center overflow-hidden rounded-2xl border border-[#f8dca4]/50 bg-[linear-gradient(135deg,#f6d998_0%,#d6a957_48%,#f1c879_100%)] px-4 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-[#130d08] shadow-[inset_0_1px_0_rgba(255,255,255,0.58),0_18px_45px_rgba(230,189,115,0.18)] transition active:translate-y-[1px]"
             >
               <span className="absolute inset-x-5 top-px h-px bg-gradient-to-r from-transparent via-white/55 to-transparent" />
-              Reservar por WhatsApp
+              Consultar por WhatsApp
             </a>
           </div>
         </div>

@@ -10,9 +10,9 @@ export function CocktailsSection() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(68,124,255,0.14),transparent_25%),radial-gradient(circle_at_80%_30%,rgba(230,189,115,0.12),transparent_30%)]" />
       <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Signature cocktails"
-          title="Bar frio, color medido y una noche que empieza en la copa."
-          description="Cocktails con lectura visual limpia: frozen, tropicales y elegantes sin caer en exceso decorativo."
+          eyebrow="Para acompañar"
+          title="¿Con qué acompañamos el plan?"
+          description="Explora nuestros cocteles y encuentra sus ingredientes y precios para elegir tu favorito."
         />
         <Stagger className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {cocktails.map((item, index) => (

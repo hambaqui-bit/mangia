@@ -23,7 +23,7 @@ export const whatsappUrl = `https://wa.me/${siteConfig.whatsappNumber}`;
 export const navItems: NavItem[] = [
   { label: "Experiencia", href: "#experience" },
   { label: "Menú", href: "#menu" },
-  { label: "Cocktails", href: "#cocktails-feature" },
+  { label: "Cocteles", href: "#cocktails-feature" },
   { label: "Heladería", href: "#cream-experience" },
   { label: "Reservas", href: "#reserve" },
 ];
@@ -31,15 +31,15 @@ export const navItems: NavItem[] = [
 export const experiencePillars = [
   {
     label: "Grill",
-    value: "Carnes, burgers y picadas con fuego, textura y abundancia elegante.",
+    value: "Carnes a la parrilla, hamburguesas y picadas para elegir a tu gusto.",
   },
   {
     label: "Cream",
-    value: "Helados, malteadas y postres pensados para cerrar con impacto.",
+    value: "Helados, malteadas y postres para cerrar con algo dulce.",
   },
   {
     label: "Night",
-    value: "Cocktails, luces bajas y una atmosfera social de gastrobar premium.",
+    value: "Cocteles, bebidas y un espacio con vegetación para compartir.",
   },
 ];
 

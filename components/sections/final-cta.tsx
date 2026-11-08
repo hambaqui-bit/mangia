@@ -10,14 +10,14 @@ export function FinalCta() {
           <div className="absolute -right-20 -top-24 h-80 w-80 rounded-full bg-[#e6bd73]/12 blur-3xl" />
           <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
-              <p className="text-xs uppercase tracking-[0.25em] text-[#e6bd73]">Ready to book</p>
+              <p className="text-xs uppercase tracking-[0.25em] text-[#e6bd73]">Nos vemos en Mangia</p>
               <h2 className="mt-4 max-w-3xl font-serif text-4xl leading-none text-white md:text-6xl">
-                Reserva, llega y deja que la mesa haga el resto.
+                Hablemos de tu próximo plan.
               </h2>
               <p className="mt-5 max-w-2xl text-base leading-8 text-white/62">{siteConfig.address}</p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-              <PremiumButton href={whatsappUrl} target="_blank">Reservar por WhatsApp</PremiumButton>
+              <PremiumButton href={whatsappUrl} target="_blank">Consultar por WhatsApp</PremiumButton>
               <a
                 href={`tel:${siteConfig.phone.replaceAll(" ", "")}`}
                 className="group relative inline-flex min-h-[3.35rem] items-center justify-center gap-3 overflow-hidden rounded-full border border-white/14 bg-[linear-gradient(135deg,rgba(255,255,255,0.105),rgba(255,255,255,0.035))] px-6 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_45px_rgba(0,0,0,0.28)] backdrop-blur-2xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#e6bd73]/35 hover:bg-white/[0.105] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_24px_70px_rgba(0,0,0,0.36)] focus:outline-none focus:ring-2 focus:ring-[#d8b87b]/45 focus:ring-offset-2 focus:ring-offset-[#050403] active:translate-y-[1px]"

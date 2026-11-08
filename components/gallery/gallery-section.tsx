@@ -10,9 +10,9 @@ export function GallerySection() {
     <section id="gallery" className="bg-[#050403] py-20 md:py-28">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Editorial gallery"
-          title="Una marca que se reconoce en segundos."
-          description="Composiciones verticales, textura, nightlife y producto real para que cada bloque se sienta como campana, no como relleno."
+          eyebrow="Así se vive Mangia"
+          title="Un vistazo antes de venir."
+          description="Conoce nuestros espacios, la comida y el ambiente que te espera en Mangia."
           align="center"
         />
         <Stagger className="mt-12 grid auto-rows-[18rem] gap-4 md:grid-cols-4 md:auto-rows-[20rem]">
@@ -27,11 +27,12 @@ export function GallerySection() {
             >
               {item.type === "video" ? (
                 <video
-                  autoPlay
+                  controls
                   muted
                   loop
                   playsInline
-                  preload="metadata"
+                  preload="none"
+                  aria-label={item.alt}
                   className="h-full w-full object-cover transition duration-[1600ms] group-hover:scale-105"
                 >
                   <source src={item.src} type="video/mp4" />
@@ -47,8 +48,8 @@ export function GallerySection() {
                   className="object-cover transition duration-[1600ms] group-hover:scale-105"
                 />
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/86 via-black/18 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-5">
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/86 via-black/18 to-transparent" />
+              <div className={item.type === "video" ? "pointer-events-none absolute inset-x-0 top-0 p-5" : "absolute inset-x-0 bottom-0 p-5"}>
                 <p className="text-[0.66rem] uppercase tracking-[0.26em] text-[#e6bd73]">{item.kicker}</p>
                 <h3 className="mt-2 font-serif text-2xl text-white">{item.title}</h3>
               </div>
