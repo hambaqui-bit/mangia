@@ -1,0 +1,67 @@
+.tv, .control { letter-spacing:0; color:#fafafa; background:#101413; font-family:Arial,Helvetica,sans-serif; }
+.tv *, .control * { letter-spacing:0; }
+.tv { position:relative; isolation:isolate; min-height:100vh; min-height:100svh; display:flex; flex-direction:column; overflow:hidden; }
+.video { position:absolute; z-index:-3; inset:0 0 0 auto; width:50%; height:100%; object-fit:contain; object-position:center; }
+.shade { position:absolute; z-index:-2; inset:0; background:linear-gradient(90deg,rgba(4,12,10,.9) 0%,rgba(4,12,10,.5) 45%,transparent 60%); }
+.tvHeader { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:32px 5%; }
+.brand { font-family:Georgia,serif; font-size:28px; line-height:1.1; display:inline-flex; flex-direction:column; gap:8px; }
+.brand span { font:600 10px/1.4 Arial,sans-serif; }
+.tools { display:flex; gap:8px; }
+.tools button { display:grid; place-items:center; width:44px; height:44px; border:1px solid #ffffff65; background:#101413b3; border-radius:4px; cursor:pointer; }
+.tools svg { width:20px; height:20px; }
+.tvContent { flex:1; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:12px 5% 28px; width:70%; }
+.edition { font-size:12px; font-weight:700; color:#d4dbd6; line-height:1.6; }
+.tvContent h1 { font-family:Georgia,serif; font-weight:400; font-size:80px; line-height:1.1; margin:12px 0 26px; }
+.counter { display:grid; justify-items:start; }
+.countLabel { font-size:18px; font-weight:700; }
+.number { font-size:200px; font-weight:800; line-height:1.02; font-variant-numeric:tabular-nums; color:#b8f0cb; min-width:2.2ch; }
+.stockLabel { font-size:26px; line-height:1.3; font-weight:500; }
+.ticks { display:grid; grid-template-columns:repeat(30,minmax(0,1fr)); gap:4px; width:100%; max-width:490px; height:12px; margin-top:30px; }
+.ticks span { background:#ffffff30; border-radius:1px; }
+.ticks .available { background:#b8f0cb; }
+.tvCta { font-size:20px; margin-top:22px; color:#fff; }
+.tvFooter { padding:18px 5%; display:flex; align-items:center; justify-content:space-between; gap:24px; font-size:11px; color:#e3e8e4; }
+.connection { display:flex; align-items:center; gap:8px; font-size:12px; line-height:1.6; }
+.connection i { display:inline-block; width:7px; height:7px; flex-shrink:0; border-radius:50%; background:#f3b49e; }
+.connection i[data-online="true"] { background:#b8f0cb; }
+.control { min-height:100vh; min-height:100svh; padding:0 20px 30px; }
+.controlHeader { display:flex; align-items:center; justify-content:space-between; max-width:850px; margin:auto; padding:24px 0; gap:20px; border-bottom:1px solid #ffffff26; }
+.tvLink { display:flex; align-items:center; gap:8px; min-height:44px; font-size:13px; }
+.controlBody { max-width:440px; margin:40px auto 0; }
+.controlBody h1 { font:400 42px/1.15 Georgia,serif; margin:8px 0 28px; }
+.controlCount { display:flex; align-items:center; flex-direction:column; padding:26px 0 16px; border-block:1px solid #ffffff26; }
+.controlCount span { font-size:13px; color:#d4dbd6; }
+.controlCount strong { font-size:112px; line-height:1.2; font-variant-numeric:tabular-nums; color:#b8f0cb; }
+.controlBody>.connection { margin-top:12px; justify-content:center; }
+.actions { display:grid; gap:12px; margin-top:30px; }
+.primary, .secondary { display:flex; justify-content:center; align-items:center; gap:10px; min-height:56px; padding:12px 18px; border:1px solid transparent; border-radius:4px; cursor:pointer; font-size:16px; font-weight:600; }
+.primary { background:#b8f0cb; color:#0b2014; }
+.primary:hover { background:#9ddfb4; }
+.secondary { background:#202925; color:#fff; border-color:#ffffff40; }
+.secondary:hover { background:#2b3731; }
+.primary:disabled, .secondary:disabled, .secondaryActions button:disabled { opacity:.4; cursor:not-allowed; }
+.secondaryActions { display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; border-top:1px solid #ffffff26; margin-top:24px; padding-top:12px; }
+.secondaryActions button { display:flex; align-items:center; gap:8px; min-height:48px; cursor:pointer; font-size:14px; }
+.timestamp { margin-top:12px; color:#b6c3bb; font-size:12px; }
+.exactQuantity { margin-top:24px; }
+.exactQuantity label { display:block; font-size:14px; margin-bottom:10px; }
+.exactQuantity>div { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; }
+.exactQuantity input { min-width:0; width:100%; height:56px; border:1px solid #9caaa1; border-radius:4px; background:#1b231f; padding:0 14px; font-size:20px; color:#fff; }
+.login { display:grid; gap:14px; margin-top:40px; }
+.login label { display:flex; align-items:center; gap:10px; font-size:14px; }
+.login input { height:52px; border:1px solid #9caaa1; border-radius:4px; color:#fff; background:#1b231f; padding:0 14px; font-size:18px; width:100%; }
+.feedback { min-height:64px; margin-top:20px; color:#ffc5b8; font-size:14px; line-height:1.6; }
+.feedback .success { color:#b8f0cb; display:flex; align-items:center; gap:8px; }
+.message { display:flex; align-items:center; gap:10px; min-height:56px; }
+.dialog { margin:auto; padding:28px; max-width:min(420px,calc(100% - 32px)); border:1px solid #ffffff40; border-radius:8px; background:#18221d; color:#fff; }
+.dialog::backdrop { background:#000b; }
+.dialog h2 { font-size:23px; line-height:1.3; }
+.dialog p { margin:16px 0 24px; color:#d4dbd6; font-size:16px; line-height:1.6; }
+.dialog>div { display:flex; flex-wrap:wrap; gap:12px; }
+.spinner { animation:spin 1s linear infinite; width:20px; height:20px; }
+@keyframes spin { to { transform:rotate(360deg); } }
+@media(min-width:1700px) { .tvContent h1 { font-size:112px; } .number { font-size:260px; } .stockLabel { font-size:36px; } .tvCta { font-size:28px; } .edition { font-size:18px; } .countLabel { font-size:24px; } .tvHeader { padding-top:44px; } .brand { font-size:36px; } .tvFooter { font-size:16px; } .tvFooter .connection { font-size:16px; } }
+@media(max-width:800px) { .video { width:100%; object-fit:cover; } .tvContent { width:100%; padding:25px 24px; } .tvHeader { padding:24px; } .shade { background:linear-gradient(90deg,#04100ef5,#04100ed9 45%,#04100e70); } .tvContent h1 { font-size:56px; } .number { font-size:160px; } .stockLabel { font-size:22px; } .tvFooter { padding:16px 24px; flex-wrap:wrap; gap:10px; } .tvCta { font-size:18px; } }
+@media(max-width:380px) { .tvContent h1 { font-size:46px; } .tvHeader { padding:18px; } .tvContent { padding-inline:18px; } .edition { font-size:11px; } .controlHeader .brand { font-size:23px; } .controlBody h1 { font-size:38px; } }
+@media(max-height:600px) and (min-width:801px) { .tvHeader { padding-block:16px; } .tvContent h1 { font-size:56px; margin:8px 0 12px; } .number { font-size:124px; } .ticks { margin-top:16px; } .tvCta { margin-top:14px; } }
+@media(prefers-reduced-motion:reduce) { .spinner { animation:none; } }
