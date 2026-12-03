@@ -12,9 +12,10 @@
 .tools svg { width:20px; height:20px; }
 .tvContent { position:absolute; inset:5%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; font-size:240px; text-align:center; text-shadow:0 3px 16px #000c,0 0 40px #0008; pointer-events:none; }
 .edition { font-size:12px; font-weight:700; color:#d4dbd6; line-height:1.6; }
-.tvContent h1 { font-family:Georgia,serif; font-weight:400; font-size:56px; line-height:1.1; margin:0; }
+.tvContent h1 { font-family:Georgia,serif; font-weight:600; font-size:88px; line-height:1.1; margin:0; }
 .counter { width:3ch; min-height:1em; text-align:center; }
 .number { font-size:inherit; font-weight:800; line-height:1; font-variant-numeric:tabular-nums; color:#fff; }
+.stockCaption { min-height:1.2em; margin-top:8px; font-size:32px; font-weight:500; line-height:1.2; }
 .tvNotice { position:absolute; top:80px; right:4%; max-width:280px; padding:10px; font-size:14px; line-height:1.5; background:#101413e6; }
 .connection { display:flex; align-items:center; gap:8px; font-size:12px; line-height:1.6; }
 .connection i { display:inline-block; width:7px; height:7px; flex-shrink:0; border-radius:50%; background:#f3b49e; }
@@ -55,9 +56,9 @@
 .dialog>div { display:flex; flex-wrap:wrap; gap:12px; }
 .spinner { animation:spin 1s linear infinite; width:20px; height:20px; }
 @keyframes spin { to { transform:rotate(360deg); } }
-@media(min-width:1700px) { .tvContent { font-size:320px; } .tvContent h1 { font-size:72px; } }
-@media(max-width:800px) { .tvContent { font-size:180px; } .tvContent h1 { font-size:44px; } }
-@media(max-width:480px) { .tvContent { font-size:144px; } .tvContent h1 { font-size:40px; } }
-@media(max-width:380px) { .tvContent { font-size:128px; } .tvContent h1 { font-size:36px; } .edition { font-size:11px; } .controlHeader .brand { font-size:23px; } .controlBody h1 { font-size:38px; } }
-@media(max-height:600px) { .tvContent { font-size:160px; } .tvContent h1 { font-size:40px; } }
+@media(min-width:1700px) { .tvContent { font-size:320px; } .tvContent h1 { font-size:112px; } .stockCaption { font-size:40px; } }
+@media(max-width:800px) { .tvContent { font-size:180px; } .tvContent h1 { font-size:56px; } .stockCaption { font-size:28px; } }
+@media(max-width:480px) { .tvContent { font-size:144px; } .tvContent h1 { font-size:40px; } .stockCaption { font-size:24px; } }
+@media(max-width:380px) { .tvContent { font-size:128px; } .tvContent h1 { font-size:34px; } .edition { font-size:11px; } .controlHeader .brand { font-size:23px; } .controlBody h1 { font-size:38px; } }
+@media(max-height:600px) and (min-width:801px) { .tvContent { font-size:160px; } .tvContent h1 { font-size:56px; } .stockCaption { font-size:26px; } }
 @media(prefers-reduced-motion:reduce) { .spinner { animation:none; } }

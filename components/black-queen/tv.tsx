@@ -66,9 +66,10 @@ export function BlackQueenTV() {
         <button title={fullscreen ? "Salir de pantalla completa" : "Pantalla completa"} aria-label={fullscreen ? "Salir de pantalla completa" : "Pantalla completa"} onClick={toggleFullscreen}>{fullscreen ? <Minimize /> : <Maximize />}</button>
       </div>
     <section className={styles.tvContent}>
-      <h1>Black Queen</h1>
+      <h1>BLACK QUEEN</h1>
       <div className={styles.counter} role="status" aria-live="polite" aria-atomic="true" aria-label={visible ? `${stock.remaining} Black Queen disponibles` : "Disponibilidad por confirmar"}>
         <p className={styles.number} aria-hidden="true">{visible ? String(stock.remaining).padStart(2, "0") : "--"}</p>
+        <p className={styles.stockCaption} aria-hidden="true">{visible ? "disponible" : ""}</p>
       </div>
     </section>
     {notice && <p className={styles.tvNotice} role="alert">{notice}</p>}
