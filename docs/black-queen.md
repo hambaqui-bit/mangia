@@ -2,7 +2,8 @@
 
 Independent routes; no changes to the homepage, menu, ordering or reservations.
 
-- `/black-queen`: read-only TV display. Plays the supplied 24.6-second video, muted and looped. Fullscreen requires a click in a compatible browser.
+- `/black-queen`: read-only TV display. Plays the latest supplied video, `IMG_2187 2.mov` (11.48 seconds), muted and looped. Fullscreen requires a click in a compatible browser.
+- TV composition: edge-to-edge video with only Black Queen and the live number overlaid. Controls disappear after 3.5 seconds without interaction and return with pointer, touch, keyboard or focus. Stale availability still shows `--`, never a fabricated count. Landscape screens use a dedicated 1920x1080 crop from the original 4K source; portrait screens keep the vertical web version. No pricing or additional names are overlaid.
 - `/black-queen/control`: password-protected control. Subtract or add one, save an exact quantity from 0 to 999, or return to 30 with confirmation. Increasing beyond 30 is allowed.
 - `/api/black-queen`: uncached state, authentication and changes.
 
@@ -38,7 +39,7 @@ The initial count is 30; it never resets automatically by date, restart or refre
 
 TVs poll every 5 seconds. If no verified response arrives for 20 seconds, the number is hidden instead of presenting stale availability. A TV with an error never assumes stock is 30. Cookies are HttpOnly and SameSite=Strict; writes require a matching Origin and an authenticated signed session. Login is limited to 10 attempts per address per 15 minutes. Rotate the session secret to invalidate all sessions. Redis Lua atomically compares revisions and deduplicates operation IDs for 24 hours, preventing conflicting or repeated requests from decrementing twice.
 
-The original video is unchanged. The web copy is H.264/MP4 at 720x1280, without audio, GPS, or original metadata. `poster.jpg` comes from the same supplied video, at 4 seconds.
+The original videos are unchanged. The latest web copies are H.264/MP4 at 1920x1080 for landscape TVs and 720x1280 for portrait devices, without audio, GPS, or original metadata. `poster-tv.jpg` comes from the latest supplied video, at 4 seconds. The earlier video assets remain untouched for older deployments.
 
 ## Verification
 
