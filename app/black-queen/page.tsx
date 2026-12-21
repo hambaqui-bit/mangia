@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import screen from "@/components/black-queen/black-queen.module.css";
 import styles from "./page.module.css";
 
-const videoUrl = "/media/navidad/mangia-navidad-tv.mp4";
+const videoUrl = "/media/navidad/mangia-navidad-reel-7e3ad5627fc3.mp4";
 
 export const metadata: Metadata = {
   title: "Navidad en Mangia | TV",
